@@ -1,0 +1,73 @@
+{
+  "name": "flutter-tools",
+  "displayName": "Flutter Tools",
+  "description": "Quick-access buttons for common Flutter cleanup commands",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:pubspec.yaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flutter-tools",
+          "title": "Flutter Tools",
+          "icon": "resources/flutter-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "flutter-tools": [
+        {
+          "type": "webview",
+          "id": "flutterTools.sidebar",
+          "name": "Commands"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flutterTools.flutterClean",
+        "title": "Flutter: Clean"
+      },
+      {
+        "command": "flutterTools.flutterPubGet",
+        "title": "Flutter: Pub Get"
+      },
+      {
+        "command": "flutterTools.androidClean",
+        "title": "Flutter: Android Clean"
+      },
+      {
+        "command": "flutterTools.iosClean",
+        "title": "Flutter: iOS Clean"
+      },
+      {
+        "command": "flutterTools.fullNuke",
+        "title": "Flutter: Full Reset (Clean + Pub Get)"
+      },
+      {
+        "command": "flutterTools.pubOutdated",
+        "title": "Flutter: Pub Outdated"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
